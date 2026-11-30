@@ -1,8 +1,8 @@
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
   LayoutDashboard, Package, ShoppingBag, Users, Tag, LogOut,
-  ChevronRight, Sprout, Settings,
+  ChevronRight, Sprout, Settings, Home,
 } from "lucide-react";
 
 const farmerLinks = [
@@ -13,6 +13,7 @@ const farmerLinks = [
 ];
 
 const adminLinks = [
+  { to: "/", label: "Home", icon: Home },
   { to: "/dashboard/admin", label: "Dashboard", icon: LayoutDashboard },
   { to: "/dashboard/admin/users", label: "Manage Users", icon: Users },
   { to: "/dashboard/admin/products", label: "Products", icon: Package },
@@ -36,10 +37,14 @@ export default function DashboardLayout() {
       {/* Sidebar */}
       <aside className="w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 flex flex-col">
         {/* Brand */}
-        <div className="px-6 py-5 flex items-center gap-2 border-b border-gray-200 dark:border-gray-700">
+        <Link
+          to="/"
+          aria-label="AgriLink home"
+          className="px-6 py-5 flex items-center gap-2 border-b border-gray-200 dark:border-gray-700"
+        >
           <Sprout className="w-7 h-7 text-primary-600" />
           <span className="font-bold text-lg text-gray-900 dark:text-white">AgriLink</span>
-        </div>
+        </Link>
 
         {/* User info */}
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
